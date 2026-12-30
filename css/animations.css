@@ -1,0 +1,124 @@
+/* Modal Animations */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .modal {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+
+        transition:
+            opacity var(--transition-speed) ease,
+            transform var(--transition-speed) ease,
+            display var(--transition-speed) allow-discrete,
+            overlay var(--transition-speed) allow-discrete;
+    }
+
+
+    /* Modal Open State */
+
+    .modal[open] {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+
+    /* Modal Starting State */
+
+    @starting-style {
+
+        .modal[open] {
+            opacity: 0;
+            transform: translateY(-20px) scale(0.95);
+        }
+
+    }
+
+
+    /* Backdrop Transition */
+
+    .modal::backdrop {
+        opacity: 0;
+
+        transition:
+            opacity var(--transition-speed) ease,
+            display var(--transition-speed) allow-discrete,
+            overlay var(--transition-speed) allow-discrete;
+    }
+
+
+    .modal[open]::backdrop {
+        opacity: 1;
+    }
+
+
+    @starting-style {
+
+        .modal[open]::backdrop {
+            opacity: 0;
+        }
+
+    }
+
+
+    /* Close Button Transition */
+
+    .modal-close {
+        transition:
+            background-color var(--transition-speed) ease,
+            color var(--transition-speed) ease;
+    }
+
+}
+
+/* Toast Entry Animation */
+
+@keyframes toastSlideIn {
+
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* Toast Exit Animation */
+
+@keyframes toastSlideOut {
+
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+}
+
+
+/* Apply Toast Animations */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .toast {
+        animation: toastSlideIn
+                   var(--transition-speed)
+                   ease-out;
+    }
+
+    .toast.toast-exit {
+        animation: toastSlideOut
+                   var(--transition-speed)
+                   ease-in
+                   forwards;
+    }
+
+}

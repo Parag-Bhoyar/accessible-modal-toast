@@ -1,0 +1,158 @@
+/* Modal Container */
+
+.modal {
+    width: 450px;
+    max-width: 90%;
+    max-height: 85vh;
+
+    padding: 0;
+    margin: auto;
+
+    border: none;
+    border-radius: var(--radius-lg);
+
+    background-color: var(--white);
+    color: var(--text-color);
+
+    box-shadow: var(--shadow-lg);
+
+    overflow-y: auto;
+}
+
+
+/* Modal Background Overlay */
+
+.modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+
+/* Modal Header */
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: var(--spacing-lg);
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+
+/* Modal Title */
+
+.modal-header h2 {
+    margin: 0;
+    width: auto;
+
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+
+/* Modal Close Button */
+
+.modal-close {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    background-color: transparent;
+    color: var(--text-secondary);
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 1.75rem;
+    cursor: pointer;
+}
+
+
+/* Close Button Hover */
+
+.modal-close:hover {
+    background-color: #f3f4f6;
+    color: var(--error-color);
+}
+
+
+/* Modal Body */
+
+.modal-body {
+    padding: var(--spacing-lg);
+}
+
+
+/* Modal Description */
+
+.modal-body p {
+    margin: 0;
+
+    font-size: 1rem;
+    line-height: 1.6;
+
+    color: var(--text-secondary);
+}
+
+
+/* Modal Footer */
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--spacing-md);
+
+    padding: var(--spacing-lg);
+
+    border-top: 1px solid #e5e7eb;
+}
+
+
+/* Cancel Button */
+
+#cancelBtn,
+#parentCancelBtn {
+    background-color: #e5e7eb;
+    color: var(--text-color);
+}
+
+
+/* Confirm Button */
+
+#confirmBtn {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+
+/* Responsive Modal */
+
+@media (max-width: 480px) {
+
+    .modal {
+        width: 95%;
+        max-width: 95%;
+    }
+
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: var(--spacing-md);
+    }
+
+    .modal-footer {
+        flex-direction: column;
+    }
+
+    .modal-footer .btn {
+        width: 100%;
+    }
+
+}

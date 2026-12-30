@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Accessible Modal & Toast System</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/modal.css">
+    <link rel="stylesheet" href="./css/toast.css">
+    <link rel="stylesheet" href="./css/animations.css">
+
+    <!-- JavaScript -->
+    <script type="module" src="./js/main.js"></script>
+
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Accessible Modal & Toast System</h1>
+
+        <section class="modal-section">
+
+            <h2>Modal Examples</h2>
+
+            <button type="button" id="openModalBtn" class="btn">
+                Open Modal
+            </button>
+
+            <button type="button" id="nestedModalBtn" class="btn">
+                Open Nested Modal
+            </button>
+
+        </section>
+
+        <section class="toast-section">
+
+            <h2>Toast Notifications</h2>
+
+            <button type="button" id="successBtn" class="btn">
+                Success
+            </button>
+
+            <button type="button" id="errorBtn" class="btn">
+                Error
+            </button>
+
+            <button type="button" id="warningBtn" class="btn">
+                Warning
+            </button>
+
+            <button type="button" id="infoBtn" class="btn">
+                Information
+            </button>
+
+        </section>
+
+    </main>
+<!-- Basic Modal -->
+
+<dialog
+    id="basicModal"
+    class="modal"
+    aria-labelledby="modalTitle"
+    aria-describedby="modalDescription"
+>
+
+    <!-- Modal Header -->
+
+    <div class="modal-header">
+
+        <h2 id="modalTitle">Confirm Action</h2>
+
+        <button
+            type="button"
+            id="closeModalBtn"
+            class="modal-close"
+            aria-label="Close modal"
+        >
+            &times;
+        </button>
+
+    </div>
+
+
+    <!-- Modal Body -->
+
+    <div class="modal-body">
+
+        <p id="modalDescription">
+            Are you sure you want to proceed with this action?
+        </p>
+
+    </div>
+
+
+    <!-- Modal Footer -->
+
+    <div class="modal-footer">
+
+        <button
+            type="button"
+            id="cancelBtn"
+            class="btn"
+            autofocus
+        >
+            Cancel
+        </button>
+
+        <button
+            type="button"
+            id="confirmBtn"
+            class="btn"
+        >
+            Confirm
+        </button>
+
+    </div>
+
+</dialog>
+<!-- Parent Modal -->
+
+<dialog
+    id="parentModal"
+    class="modal"
+    aria-labelledby="parentModalTitle"
+    aria-describedby="parentModalDescription"
+>
+
+    <!-- Modal Header -->
+
+    <div class="modal-header">
+
+        <h2 id="parentModalTitle">
+            Review Changes
+        </h2>
+
+        <button
+            type="button"
+            id="closeParentBtn"
+            class="modal-close"
+            aria-label="Close review dialog"
+        >
+            &times;
+        </button>
+
+    </div>
+
+
+    <!-- Modal Body -->
+
+    <div class="modal-body">
+
+        <p id="parentModalDescription">
+            Please review your changes before continuing.
+        </p>
+
+    </div>
+
+
+    <!-- Modal Footer -->
+
+    <div class="modal-footer">
+
+        <button
+            type="button"
+            id="parentCancelBtn"
+            class="btn"
+            autofocus
+        >
+            Cancel
+        </button>
+
+        <button
+            type="button"
+            id="openChildBtn"
+            class="btn"
+        >
+            Continue
+        </button>
+
+    </div>
+
+</dialog>
+<!-- Toast Notification Container -->
+
+<!-- Visual Toast Container -->
+
+<div
+    id="toastContainer"
+    class="toast-container"
+></div>
+
+
+<!-- Screen Reader Live Regions -->
+
+<!-- Normal Notifications -->
+
+<div
+    id="politeLiveRegion"
+    class="sr-only"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+></div>
+
+
+<!-- Urgent Notifications -->
+
+<div
+    id="assertiveLiveRegion"
+    class="sr-only"
+    role="alert"
+    aria-atomic="true"
+></div>
+</body>
+
+</html>

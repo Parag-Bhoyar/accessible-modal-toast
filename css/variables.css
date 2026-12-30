@@ -1,0 +1,41 @@
+/* Global CSS Variables */
+
+:root {
+
+    /* Primary Colors */
+    --primary-color: #6c3ce9;
+    --primary-hover: #5425c7;
+
+    /* Background Colors */
+    --background-color: #f5f6fa;
+    --white: #ffffff;
+
+    /* Text Colors */
+    --text-color: #1f2937;
+    --text-secondary: #4b5563;
+
+    /* Notification Colors */
+    --success-color: #15803d;
+    --error-color: #dc2626;
+    --warning-color: #b45309;
+    --info-color: #2563eb;
+
+    /* Spacing */
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    /* Box Shadows */
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+
+    /* Animation */
+    --transition-speed: 0.3s;
+
+}

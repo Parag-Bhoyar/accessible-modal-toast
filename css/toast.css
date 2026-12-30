@@ -1,0 +1,234 @@
+/* Toast Container */
+
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+
+    width: 350px;
+    max-width: calc(100% - 40px);
+    max-height: calc(100dvh - 40px);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+
+    overflow-y: auto;
+
+    z-index: 1000;
+}
+
+
+/* Common Toast Styling */
+
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+
+    padding: var(--spacing-md);
+
+    background-color: var(--white);
+
+    border-radius: var(--radius-md);
+    border-left: 5px solid var(--toast-color);
+
+    box-shadow: var(--shadow-md);
+
+    flex-shrink: 0;
+}
+
+
+/* Toast Icon */
+
+.toast-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    border-radius: 50%;
+
+    background-color: var(--toast-color);
+    color: var(--white);
+
+    font-size: 1.25rem;
+    font-weight: bold;
+
+    flex-shrink: 0;
+}
+
+
+/* Toast Content */
+
+.toast-content {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* Toast Title */
+
+.toast-title {
+    display: block;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    color: var(--toast-color);
+
+    margin-bottom: 4px;
+}
+
+
+/* Toast Message */
+
+.toast-message {
+    margin: 0;
+
+    font-size: 0.875rem;
+    line-height: 1.5;
+
+    color: var(--text-secondary);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Success Toast */
+
+.toast-success {
+    --toast-color: var(--success-color);
+}
+
+
+/* Error Toast */
+
+.toast-error {
+    --toast-color: var(--error-color);
+}
+
+
+/* Warning Toast */
+
+.toast-warning {
+    --toast-color: var(--warning-color);
+}
+
+
+/* Information Toast */
+
+.toast-info {
+    --toast-color: var(--info-color);
+}
+
+
+/* Responsive Toast Design */
+
+@media (max-width: 480px) {
+
+    .toast-container {
+        top: 12px;
+        right: 12px;
+        left: 12px;
+
+        width: auto;
+        max-width: none;
+        max-height: calc(100dvh - 24px);
+    }
+
+    .toast {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .toast-icon {
+        width: 32px;
+        height: 32px;
+
+        font-size: 1rem;
+    }
+
+}
+
+/* Toast Close Button */
+
+.toast-close {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    background-color: transparent;
+    color: var(--text-secondary);
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 1.5rem;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+
+/* Close Button Hover */
+
+.toast-close:hover {
+    background-color: #f3f4f6;
+    color: var(--error-color);
+}
+
+
+/* Toast Dismissal State */
+
+.toast-exit {
+    pointer-events: none;
+}
+
+
+/* Close Button Transition */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .toast-close {
+        transition:
+            background-color var(--transition-speed) ease,
+            color var(--transition-speed) ease;
+    }
+
+}
+
+/* Notifications inside an active modal */
+
+.modal .toast-container {
+    position: static;
+
+    width: 100%;
+    max-width: 100%;
+    max-height: 30vh;
+
+    overflow-y: auto;
+}
+
+
+/* Add spacing when notifications exist */
+
+.modal .toast-container:has(.toast) {
+    padding: var(--spacing-md);
+
+    border-top: 1px solid #e5e7eb;
+}
+
+
+/* Toast styling inside modal */
+
+.modal .toast {
+    width: 100%;
+}
