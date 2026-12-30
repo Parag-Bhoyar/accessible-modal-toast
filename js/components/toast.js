@@ -78,6 +78,15 @@ let toastIdCounter = 0;
 // Request a New Toast
 
 function showToast(message, type = "info", duration = 5000) {
+    // Validate Toast Message
+
+if (typeof message !== "string" || message.trim() === "") {
+
+    console.error("Toast message must be a non-empty string.");
+
+    return;
+
+}
 
     // Validate notification message
 
@@ -101,6 +110,20 @@ function showToast(message, type = "info", duration = 5000) {
         return;
     }
 
+    // Validate Toast Duration
+
+if (
+    !Number.isInteger(duration) ||
+    duration < 0 ||
+    duration > 2147483647
+) {
+
+    console.error("Invalid toast duration:", duration);
+
+    return;
+
+}
+
 
     // Validate notification duration
 
@@ -122,6 +145,22 @@ function showToast(message, type = "info", duration = 5000) {
 
 
     // Generate unique notification ID
+
+// Check for duplicate notifications
+const existingToast = [
+    ...activeToasts.values(),
+    ...toastQueue
+].find(function (toastData) {
+
+    return toastData.message === message &&
+           toastData.type === type;
+
+});
+
+// Prevent duplicate notification
+if (existingToast) {
+    return existingToast.id;
+}
 
     const toastId = ++toastIdCounter;
 
@@ -396,20 +435,34 @@ liveRegion.announce(
 
     // Store Active Toast Information
 
-    activeToasts.set(id, {
-
-        element: toastElement,
-
-        timer,
-
-        dismiss: dismissToast
-
-    });
+   activeToasts.set(id, {
+    id,
+    message,
+    type,
+    element: toastElement,
+    timer,
+    dismiss: dismissToast
+});
 
 
     // Manual Close Button
 
     closeButton.addEventListener("click", dismissToast);
+    // Dismiss focused toast using Escape key
+
+toastElement.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+
+        event.preventDefault();
+
+        event.stopPropagation();
+
+        dismissToast();
+
+    }
+
+});
 
 
     // Pause on Mouse Enter

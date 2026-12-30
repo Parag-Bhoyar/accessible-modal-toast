@@ -122,3 +122,20 @@
     }
 
 }
+
+/* Accessibility - Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    dialog,
+    dialog::backdrop,
+    .toast,
+    .toast-exit {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}

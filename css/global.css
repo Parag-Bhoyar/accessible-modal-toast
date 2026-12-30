@@ -168,3 +168,38 @@ h2 {
     border: 0;
 
 }
+/* Accessibility - High Contrast Mode */
+
+@media (forced-colors: active) {
+
+    dialog,
+    .toast {
+
+        background-color: Canvas;
+        color: CanvasText;
+        border: 2px solid CanvasText;
+
+    }
+
+    button {
+
+        background-color: ButtonFace;
+        color: ButtonText;
+        border: 2px solid ButtonText;
+
+    }
+
+    button:focus-visible {
+
+        outline: 3px solid Highlight;
+        outline-offset: 3px;
+
+    }
+
+    .toast-icon {
+
+        color: CanvasText;
+
+    }
+
+}

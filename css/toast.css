@@ -232,3 +232,59 @@
 .modal .toast {
     width: 100%;
 }
+
+/* Keyboard Focus Accessibility */
+
+.toast-close:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Responsive Toast Design */
+
+@media (max-width: 600px) {
+
+    #toastContainer {
+
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+        box-sizing: border-box;
+
+    }
+
+    .toast {
+
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 12px;
+        box-sizing: border-box;
+
+    }
+
+    .toast-content {
+
+        min-width: 0;
+        overflow-wrap: anywhere;
+
+    }
+
+    .toast-message {
+
+        font-size: 14px;
+        line-height: 1.5;
+
+    }
+
+    .toast-close {
+
+        min-width: 44px;
+        min-height: 44px;
+        flex-shrink: 0;
+
+    }
+
+}

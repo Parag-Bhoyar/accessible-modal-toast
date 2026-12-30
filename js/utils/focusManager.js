@@ -111,6 +111,24 @@ function trapFocus(event) {
 // Restore focus with fallback handling
 
 function restoreFocus(previousElement) {
+    // Handle removed or disabled buttons
+if (
+    !previousElement?.isConnected ||
+    previousElement.matches(":disabled")
+) {
+    const container =
+        document.querySelector("dialog[open]") ||
+        document.querySelector("main") ||
+        document.body;
+
+    const elements = getFocusableElements(container);
+
+    if (elements.length > 0) {
+        elements[0].focus();
+    }
+
+    return;
+}
 
     // Try restoring the original element
 

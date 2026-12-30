@@ -30,6 +30,7 @@ export function createTimer(callback, duration) {
             handleVisibility
         );
 
+        document.addEventListener("visibilitychange", handleVisibility);
         handleVisibility();
 
     }
@@ -123,6 +124,7 @@ export function createTimer(callback, duration) {
         timerId = null;
 
         pauseReasons.clear();
+        document.removeEventListener("visibilitychange", handleVisibility);
 
         document.removeEventListener(
             "visibilitychange",

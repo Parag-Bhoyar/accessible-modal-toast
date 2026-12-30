@@ -38,8 +38,6 @@ cancelBtn.addEventListener("click", function () {
 
     modal.close("basicModal");
 
-    toast.info("Action cancelled.");
-
 });
 
 
@@ -47,9 +45,9 @@ cancelBtn.addEventListener("click", function () {
 
 confirmBtn.addEventListener("click", function () {
 
-    modal.close("basicModal");
+    console.log("Action confirmed successfully");
 
-    toast.success("Action confirmed successfully!");
+    modal.close("basicModal");
 
 });
 // Nested Modal Elements
@@ -145,54 +143,5 @@ warningBtn.addEventListener("click", function () {
 infoBtn.addEventListener("click", function () {
 
     toast.info("A new update is available!");
-
-});
-
-// Select Notification Containers
-
-const notificationContainer =
-    document.getElementById("toastContainer");
-
-const politeRegion =
-    document.getElementById("politeLiveRegion");
-
-const assertiveRegion =
-    document.getElementById("assertiveLiveRegion");
-
-
-// Handle Modal State Changes
-
-document.addEventListener("modalchange", function (event) {
-
-    const activeModal = event.detail.activeModal;
-
-
-    // Select the correct parent container
-
-    const targetContainer = activeModal || document.body;
-
-
-    // Move notifications only when necessary
-
-    if (notificationContainer.parentElement !== targetContainer) {
-
-        // Avoid carrying old announcements into a new dialog
-
-        politeRegion.textContent = "";
-
-        assertiveRegion.textContent = "";
-
-
-        targetContainer.append(
-
-            notificationContainer,
-
-            politeRegion,
-
-            assertiveRegion
-
-        );
-
-    }
 
 });

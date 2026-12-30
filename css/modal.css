@@ -156,3 +156,23 @@
     }
 
 }
+
+/* Responsive Modal Design */
+
+@media (max-width: 600px) {
+
+    dialog {
+
+        box-sizing: border-box;
+        width: 90%;
+        max-width: 90%;
+        max-height: 85vh;
+        max-height: 85dvh;
+        overflow-y: auto;
+        overflow-wrap: anywhere;
+        padding: 16px;
+        margin: auto;
+
+    }
+
+}
